@@ -46,6 +46,18 @@ namespace blua
             {
                 tickBehavior = bLuaSettings.TickBehavior.Manual, // We tick the instance on Update
             });
+			instance.OnPrint += (args =>
+            {
+                string print = "";
+                
+                foreach (bLuaValue arg in args)
+                {
+                    print += arg.ToString();
+                }
+                
+                //Debug.Log(print);
+                Console.WriteLine(print);
+            });
 			 
 			
 			instance.DoString("print('Hello world2!')");
